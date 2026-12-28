@@ -52,7 +52,7 @@ elem = "source:4"
 n = 4
 contract = "build@>=0.0.1, <0.1.0"
 type = "Message"
-scope = "messages:{selected-run}"
+scope = "messages"
 
 # Source 5 = the workflows of the project (module workflow, type Workflow, scope `project`).
 [[source]]
@@ -85,27 +85,14 @@ elem = "menu:2"
 kind = "menu"
 label = "menu-build"
 
+# One command: the word `run` of the module build starts the flow "check, clippy, test" of the crate (cut: flow `build.check-clippy-test.confirmed`);
+# the host takes no per-entry arguments, so there is no entry per task.
 [[menu.entries]]
 elem = "menu:2.0"
 kind = "command"
 source = 3
 command = "run"
-args = { task = "check" }
 key = "ctrl+b"
-
-[[menu.entries]]
-elem = "menu:2.1"
-kind = "command"
-source = 3
-command = "run"
-args = { task = "clippy" }
-
-[[menu.entries]]
-elem = "menu:2.2"
-kind = "command"
-source = 3
-command = "run"
-args = { task = "test" }
 
 [[menu]]
 elem = "menu:3"
@@ -146,86 +133,86 @@ role = "input"
 
 # The bottom panel: a tabs frame with two named children.
 [[page.place]]
-elem = "block:code/bottom"
+elem = "frame:code/bottom"
 at = "panel"
-block = "tabs"
-position = "top"
+frame = "tabs"
+set = { position = "top" }
 
-[[page.place]]
+[[page.place.place]]
 elem = "block:code/bottom/runs"
 at = "tab"
-parent = "block:code/bottom"
+name = "runs"
 block = "table"
 source = 3
 title = "tab-runs"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:code/runs/column/0"
 slot = "column"
 nth = 0
 field = "task"
 role = "compact"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:code/runs/column/1"
 slot = "column"
 nth = 1
 field = "state"
 role = "compact"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:code/runs/column/2"
 slot = "column"
 nth = 2
 field = "counts"
 role = "compact"
 
-[[page.place]]
+[[page.place.place]]
 elem = "block:code/bottom/messages"
 at = "tab"
-parent = "block:code/bottom"
+name = "messages"
 block = "table"
 source = 4
 title = "tab-messages"
 
 # One message = file, line, severity, text; a click opens the file at that line (unproven: the open-at-line link of the editor, CHECKLIST card).
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:code/messages/column/0"
 slot = "column"
 nth = 0
 field = "file"
 role = "compact"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:code/messages/column/1"
 slot = "column"
 nth = 1
 field = "line"
 role = "compact"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:code/messages/column/2"
 slot = "column"
 nth = 2
 field = "severity"
 role = "compact"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:code/messages/column/3"
 slot = "column"
 nth = 3
 field = "text"
 role = "compact"
 
-[[page.place]]
+[[page.place.place]]
 elem = "block:code/bottom/workflows"
 at = "tab"
-parent = "block:code/bottom"
+name = "workflows"
 block = "list"
 source = 5
 title = "tab-workflows"
 
-[[page.place.bind]]
+[[page.place.place.bind]]
 elem = "binding:code/workflows/title/0"
 slot = "title"
 nth = 0
