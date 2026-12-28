@@ -1,0 +1,11 @@
+# Worte des Code-Programms (Unicode MessageFormat 2), je ein Eintrag je Schlüssel von en.mf2; vom Helfer übersetzt, unkorrigiert veröffentlicht.
+code-title = FreeSynergy Code
+menu-file = Datei
+menu-build = Bauen
+tab-runs = Build-Läufe
+tab-messages = Meldungen
+tab-workflows = Workflows
+code-empty-title = Kein Projekt geöffnet
+code-empty-text = Wähle einen Projektordner, um hier seine Dateien zu sehen.
+code-messages-empty-title = Keine Meldungen
+code-messages-empty-text = Ein Lauf, der nichts zu melden hat, zeigt hier nichts.
