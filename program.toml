@@ -1,0 +1,28 @@
+format = "fs-program/1"
+
+[program]
+name = "code"
+version = "0.0.1"
+title = "code-title"
+icon = "text-x-script"
+
+[[module]]
+name = "files"
+requires = ">=0.2.0, <0.3.0"
+
+[[module]]
+name = "build"
+requires = ">=0.0.1, <0.1.0"
+
+[[module]]
+name = "workflow"
+requires = ">=0.4.0, <0.5.0"
+
+[[module]]
+name = "settings"
+requires = ">=0.8.0, <0.9.0"
+
+[[frontend]]
+name = "code"
+description = "forms/code.toml"
+start = true

@@ -1,0 +1,3 @@
+# The settings catalog of fs-code. Empty for now: the root of the project and the check on save are shown by the settings module from the forms description; a declared setting lands here when the first one is fixed.
+version = "0.1"
+setting = []

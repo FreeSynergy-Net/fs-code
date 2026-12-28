@@ -1,0 +1,12 @@
+# Words of the code program (Unicode MessageFormat 2), one entry per key used in forms/. Source of truth; `fs-release pack-texts` packs it.
+# Icon names (freedesktop): document-save (Save), system-run (Check, Clippy, Test), folder-open (Open project), text-x-script (Workflows). No icon files here.
+code-title = FreeSynergy Code
+menu-file = File
+menu-build = Build
+tab-runs = Build runs
+tab-messages = Messages
+tab-workflows = Workflows
+code-empty-title = No project open
+code-empty-text = Choose a project folder to see its files here.
+code-messages-empty-title = No messages
+code-messages-empty-text = A run that finds nothing to say shows nothing here.

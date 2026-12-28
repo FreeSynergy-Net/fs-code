@@ -1,0 +1,29 @@
+# Sample data for the frontend "code" (shown with `--sample`, no real folder): a tiny Rust project with one finished run.
+[[file]]
+path = "Cargo.toml"
+name = "Cargo.toml"
+kind = "file"
+
+[[file]]
+path = "src"
+name = "src"
+kind = "folder"
+
+[[file]]
+path = "src/lib.rs"
+name = "lib.rs"
+kind = "file"
+text = "pub fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n"
+
+[[run]]
+id = "run-1"
+task = "check"
+state = "done"
+counts = "1 warning"
+
+[[message]]
+run = "run-1"
+file = "src/lib.rs"
+line = 1
+severity = "warning"
+text = "this function is never used"

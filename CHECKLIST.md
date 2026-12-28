@@ -2,6 +2,7 @@
 
 Open items for this repo. Done = tick the line in the same commit that does the work.
 
+- [ ] 28.12.2026 P1 first description written (this head): `program.toml`, `forms/code.toml` (schema 4, `[[requires]]` of files, build, workflow), `texts/en.mf2`, `sample/project.toml`, `catalog/settings.toml`. NOT yet done: (1) read by the `fs-program/1` reader and imported by the forms tool (nobody ran it); (2) run with the starter (the modules files content, build runs and the split frame do not exist yet, see the V1 card); (3) packaging, licence files, CI callers and German texts (generated or translated at the first release run); (4) the capability key `code` in the tool catalog. Rows for the layout when the blocks exist.
 - [ ] 21.12. Code editor cut and first step · cut first; the first concrete step is an AI mark in the code editor block of fs-kernel-components
 
 - [ ] 28.12.2026 THE CUT (ideas/CUT-coding-studio-2026-12-23.md, decided by the strategy 23.12., cut into cards by C1 on S's order of 28.12.): this program is DESCRIPTION ONLY (program.toml, forms, texts, icon names, packaging; no Rust). Panes: sidebar (project tree) | code editor | bottom tab row (build runs, workflows); later tasks, chat, structure graph. V1 gate: the user opens fs-code on a crate, edits a file, saves, presses "check", sees every message sorted by file and line, clicks one and lands on that line, sees the workflow list in the bottom pane; ONE start command. The cards below are the parts of OTHER repos this program waits for; each sits in the CHECKLIST of the repo it changes.

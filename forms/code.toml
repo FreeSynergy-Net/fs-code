@@ -1,0 +1,233 @@
+# forms description of the fs-code frontend "code" (the start frontend). IMPORT FORM ONLY (ADR 0096 point 6): the description lives as data in
+# forms.db; this file is imported and never read at run time. Names (blocks, slots, commands, fields) are NAMES: no code, no expression.
+# Component ids = contract/blocks/*.toml of fs-components (block contract 0.4): workbench, tabs, code-editor, tree, table, list, status.
+# Names marked "unproven" in README.md do not exist yet in a module catalog (see CHECKLIST.md): nothing here is faked.
+schema = 4
+kind = "frontend"
+id = "code"
+extends = "net.freesynergy.Code"
+exec = "fs-forms-run"
+title = "code-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "files@>=0.2.0, <0.3.0"
+
+[[requires]]
+elem = "requires:2"
+contract = "build@>=0.0.1, <0.1.0"
+
+[[requires]]
+elem = "requires:3"
+contract = "workflow@>=0.4.0, <0.5.0"
+
+# Source 1 = the folder of the project (module files, form rows@1.0.0, type File, scope `project`): the tree in the side.
+[[source]]
+elem = "source:1"
+n = 1
+contract = "files@>=0.2.0, <0.3.0"
+type = "File"
+scope = "project"
+
+# Source 2 = the text of the opened file (module files, form content@1.0.0, type FileContent; unproven: files.content.get / files.content.set).
+[[source]]
+elem = "source:2"
+n = 2
+contract = "files@>=0.2.0, <0.3.0"
+type = "FileContent"
+scope = "selected-file"
+
+# Source 3 = the build runs (module build, form runs@1.0.0, type Run; unproven: the object-host adapter of fs-module-build).
+[[source]]
+elem = "source:3"
+n = 3
+contract = "build@>=0.0.1, <0.1.0"
+type = "Run"
+scope = "runs"
+
+# Source 4 = the messages of the chosen run, sorted by file and line (module build, type Message, scope `messages:{selected-run}`).
+[[source]]
+elem = "source:4"
+n = 4
+contract = "build@>=0.0.1, <0.1.0"
+type = "Message"
+scope = "messages:{selected-run}"
+
+# Source 5 = the workflows of the project (module workflow, type Workflow, scope `project`).
+[[source]]
+elem = "source:5"
+n = 5
+contract = "workflow@>=0.4.0, <0.5.0"
+type = "Workflow"
+scope = "project"
+
+# ---- menu tree: the standard program menu, one file menu (save) and one build menu (check, clippy, test)
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:1"
+kind = "menu"
+label = "menu-file"
+
+[[menu.entries]]
+elem = "menu:1.0"
+kind = "command"
+source = 2
+command = "content.set"
+on = "selected"
+key = "ctrl+s"
+
+[[menu]]
+elem = "menu:2"
+kind = "menu"
+label = "menu-build"
+
+[[menu.entries]]
+elem = "menu:2.0"
+kind = "command"
+source = 3
+command = "run"
+args = { task = "check" }
+key = "ctrl+b"
+
+[[menu.entries]]
+elem = "menu:2.1"
+kind = "command"
+source = 3
+command = "run"
+args = { task = "clippy" }
+
+[[menu.entries]]
+elem = "menu:2.2"
+kind = "command"
+source = 3
+command = "run"
+args = { task = "test" }
+
+[[menu]]
+elem = "menu:3"
+kind = "standard-help"
+
+# ---- page "code": the file tree on the side, the editor in the main area, a bottom panel with two tabs (build runs | workflows)
+[[page]]
+elem = "page:code"
+page = "code"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:code/tree"
+at = "side"
+block = "tree"
+source = 1
+
+[[page.place.bind]]
+elem = "binding:code/tree/label/0"
+slot = "label"
+nth = 0
+field = "name"
+role = "display"
+
+[[page.place]]
+elem = "block:code/editor"
+at = "main"
+block = "code-editor"
+source = 2
+
+[[page.place.bind]]
+elem = "binding:code/editor/text/0"
+slot = "text"
+nth = 0
+field = "text"
+role = "input"
+
+# The bottom panel: a tabs frame with two named children.
+[[page.place]]
+elem = "block:code/bottom"
+at = "panel"
+block = "tabs"
+position = "top"
+
+[[page.place]]
+elem = "block:code/bottom/runs"
+at = "tab"
+parent = "block:code/bottom"
+block = "table"
+source = 3
+title = "tab-runs"
+
+[[page.place.bind]]
+elem = "binding:code/runs/column/0"
+slot = "column"
+nth = 0
+field = "task"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:code/runs/column/1"
+slot = "column"
+nth = 1
+field = "state"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:code/runs/column/2"
+slot = "column"
+nth = 2
+field = "counts"
+role = "compact"
+
+[[page.place]]
+elem = "block:code/bottom/messages"
+at = "tab"
+parent = "block:code/bottom"
+block = "table"
+source = 4
+title = "tab-messages"
+
+# One message = file, line, severity, text; a click opens the file at that line (unproven: the open-at-line link of the editor, CHECKLIST card).
+[[page.place.bind]]
+elem = "binding:code/messages/column/0"
+slot = "column"
+nth = 0
+field = "file"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:code/messages/column/1"
+slot = "column"
+nth = 1
+field = "line"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:code/messages/column/2"
+slot = "column"
+nth = 2
+field = "severity"
+role = "compact"
+
+[[page.place.bind]]
+elem = "binding:code/messages/column/3"
+slot = "column"
+nth = 3
+field = "text"
+role = "compact"
+
+[[page.place]]
+elem = "block:code/bottom/workflows"
+at = "tab"
+parent = "block:code/bottom"
+block = "list"
+source = 5
+title = "tab-workflows"
+
+[[page.place.bind]]
+elem = "binding:code/workflows/title/0"
+slot = "title"
+nth = 0
+field = "name"
+role = "display"
