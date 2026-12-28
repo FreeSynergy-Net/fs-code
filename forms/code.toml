@@ -12,7 +12,7 @@ style = "default"
 
 [[requires]]
 elem = "requires:1"
-contract = "files@>=0.2.0, <0.3.0"
+contract = "files@>=0.0.2, <0.1.0"
 
 [[requires]]
 elem = "requires:2"
@@ -20,13 +20,13 @@ contract = "build@>=0.0.1, <0.1.0"
 
 [[requires]]
 elem = "requires:3"
-contract = "workflow@>=0.4.0, <0.5.0"
+contract = "workflow@>=0.0.1, <0.1.0"
 
 # Source 1 = the folder of the project (module files, form rows@1.0.0, type File, scope `project`): the tree in the side.
 [[source]]
 elem = "source:1"
 n = 1
-contract = "files@>=0.2.0, <0.3.0"
+contract = "files@>=0.0.2, <0.1.0"
 type = "File"
 scope = "project"
 
@@ -34,7 +34,7 @@ scope = "project"
 [[source]]
 elem = "source:2"
 n = 2
-contract = "files@>=0.2.0, <0.3.0"
+contract = "files@>=0.0.2, <0.1.0"
 type = "FileContent"
 scope = "selected-file"
 
@@ -58,7 +58,7 @@ scope = "messages"
 [[source]]
 elem = "source:5"
 n = 5
-contract = "workflow@>=0.4.0, <0.5.0"
+contract = "workflow@>=0.0.1, <0.1.0"
 type = "Workflow"
 scope = "project"
 
@@ -218,3 +218,11 @@ slot = "title"
 nth = 0
 field = "name"
 role = "display"
+
+# What the page says when no project folder is open (the sidebar source is empty).
+[[page.place]]
+elem = "block:code/empty"
+at = "empty"
+block = "empty-state"
+title = "code-empty-title"
+text = "code-empty-text"
