@@ -38,7 +38,7 @@ contract = "files@>=0.0.2, <0.1.0"
 type = "FileContent"
 scope = "selected-file"
 
-# Source 3 = the build runs (module build, form runs@1.0.0, type Run; unproven: the object-host adapter of fs-module-build).
+# Source 3 = the build runs (module build, form runs@1.0.0, type Run; unproven: the object-host adapter of fs-module-builds).
 [[source]]
 elem = "source:3"
 n = 3
