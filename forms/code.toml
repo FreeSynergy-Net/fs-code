@@ -98,7 +98,7 @@ key = "ctrl+b"
 elem = "menu:3"
 kind = "standard-help"
 
-# ---- page "code": the file tree on the side, the editor in the main area, a bottom panel with two tabs (build runs | workflows)
+# ---- page "code": the file tree on the side, the editor in the main area, a bottom panel with three tabs (build runs | messages | workflows)
 [[page]]
 elem = "page:code"
 page = "code"
