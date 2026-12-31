@@ -2,11 +2,9 @@
 # forms.db; this file is imported and never read at run time. Names (blocks, slots, commands, fields) are NAMES: no code, no expression.
 # Component ids = contract/blocks/*.toml of fs-components (block contract 0.4): workbench, tabs, code-editor, tree, table, list, status.
 # Names marked "unproven" in README.md do not exist yet in a module catalog (see CHECKLIST.md): nothing here is faked.
-schema = 4
-kind = "frontend"
-id = "code"
+format = "fsf/1"
+name = "code"
 extends = "net.freesynergy.Code"
-exec = "fs-forms-run"
 title = "code-title"
 style = "default"
 
